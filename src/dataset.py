@@ -26,6 +26,9 @@ ID_DTYPES = {"prefecture_code": str, "industry_code": str}
 
 
 def slice_path(year: int, table: str = "3-01") -> Path:
+    # 2021 onward is a different survey, written by ess.py in the same layout.
+    if year >= 2021:
+        return PROCESSED / f"ess_{year}_table{table}.csv"
     return PROCESSED / f"manufacturing_{year}_table{table}.csv"
 
 

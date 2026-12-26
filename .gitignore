@@ -11,6 +11,10 @@ raw_data/**/*_p[0-9][0-9].json
 # instead; regenerate with `python src/fetch_estat.py discover`.
 metadata/estat_statslist_raw*.json
 
+# Workbooks for the newer survey (about 45 MB): python src/ess.py --download
+raw_data/economic_structure_survey/*.xlsx
+raw_data/economic_structure_survey/*.csv
+
 # --- Source materials, not project output ------------------------------------
 # Working documents and third-party copyrighted material.
 *.docx

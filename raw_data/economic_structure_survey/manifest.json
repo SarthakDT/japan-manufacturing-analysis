@@ -1,0 +1,47 @@
+{
+ "2021": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040137360&fileKind=0",
+  "bytes": 3805693,
+  "sha256": "fe871746a240eb864c694c3aa9e1fc2e5804d03fb27b871aec31f0e13a2e775d"
+ },
+ "2022": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040194121&fileKind=0",
+  "bytes": 3706256,
+  "sha256": "00f48514aec639529066f83c09c0377a82f108b6294e660663cccf7442205900"
+ },
+ "2023first": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040312314&fileKind=0",
+  "bytes": 3733371,
+  "sha256": "10b48d67ef794838cfa75d194aa06729a6d31c3a0bf5f3dbe4ac05434b501c73"
+ },
+ "2023": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040480518&fileKind=0",
+  "bytes": 3745702,
+  "sha256": "f7a4a74ec5a652694acb88ca69624766bdfece81d7e9afb416ce46b4413fa78f"
+ },
+ "2024": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040480531&fileKind=0",
+  "bytes": 3771881,
+  "sha256": "4971245aed38665c231dadaad59e73de0d4c0c3bceef4be983f8f8bfd9057809"
+ },
+ "age_2020": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032201184&fileKind=0",
+  "bytes": 24099671,
+  "sha256": "a96a8de50a335716dcade90bb90fbc9c11b63b3100f498db1628f4e9d4dca049"
+ },
+ "age_2015": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031569361&fileKind=1",
+  "bytes": 24201,
+  "sha256": "3691875539171db81c3de6f2be9d45eee4d5741355d6487610786eb0762f3f31"
+ },
+ "adjusted_2020": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032201522&fileKind=0",
+  "bytes": 451960,
+  "sha256": "a518b21f653b43ab211677055a6aef57d2f0809a0edf15ac81a0bfd763e19f6d"
+ },
+ "adjusted_2015": {
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032201533&fileKind=0",
+  "bytes": 455490,
+  "sha256": "d2ba695f18adc9d65e803a8e294ae035e4427f8a014b52668e595d856499afe5"
+ }
+}
