@@ -17,7 +17,7 @@ downloaded data.
 | 3-01 | `0003432907` | 従業者4人以上 | 付加価値額(従業者29人以下は粗付加価値額) — **blended** | **primary** |
 | 3-03 | `0003432909` | 従業者30人以上 | 付加価値額 — **net** | robustness check |
 
-**These roles were reversed in Session 02, and the reversal is deliberate.** The
+I swapped these roles on purpose. The
 original plan made 3-03 primary for its clean net value added. Measured against the
 downloaded data, 3-03 suppresses ~9% of value-added cells (98–109 per year) against
 ~2.5% for 3-01 (24–29 per year), and that suppression concentrates in thin
@@ -69,8 +69,7 @@ literally `付加価値額(従業者29人以下は粗付加価値額)`. The blen
 prefecture and correlates with plant size and capital intensity — that is, with
 the explanatory variables. This is systematic bias, not noise.
 
-This argues for table 3-03, and Session 01 recommended it on exactly this ground.
-**Session 02 reversed that decision** — see §1. The blend bias is real but affects
+This argues for table 3-03, which was my first choice. I changed it later (see §1). The blend bias is real but affects
 levels, is stable year to year, and is absorbed by prefecture fixed effects,
 whereas 3-03's much heavier suppression removes whole cells non-randomly from the
 thin industries a location quotient depends on.

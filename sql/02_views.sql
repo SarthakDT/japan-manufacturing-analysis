@@ -63,7 +63,7 @@ SELECT e.reference_year, e.prefecture_code, e.prefecture_name,
 FROM emp e
 JOIN cap c USING (reference_year, prefecture_code);
 
--- Same measure on both coverage bases, side by side. Session 06 found the
+-- Same measure on both coverage bases, side by side. The
 -- aging result flipped significance between 4+ and 30+; comparing coverage
 -- used to need a script every time.
 CREATE OR REPLACE VIEW v_measure_by_size_class AS

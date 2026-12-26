@@ -61,6 +61,6 @@ look.
 ## Source
 
 METI Census of Manufacture and the 2021 Economic Census, via e-Stat. Method, code and
-checks: [README](../README.md) · definitions: [concepts.md](concepts.md).
+checks: [README](../README.md) · definitions: [variable-definitions.md](variable-definitions.md).
 This service uses the e-Stat API; its content is not guaranteed by the Japanese
 government.

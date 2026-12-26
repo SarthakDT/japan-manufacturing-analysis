@@ -18,8 +18,7 @@
 -- WHAT THIS IS NOT
 -- Not a star schema. At ~170k rows across one fact grain there are no conformed
 -- dimensions, no slowly-changing dimensions and no incremental load to manage,
--- so dimensional modelling would add ceremony without solving anything. See
--- docs/concepts.md §7.
+-- so dimensional modelling would add ceremony without solving anything.
 -- =============================================================================
 
 DROP TABLE IF EXISTS fact_cells;

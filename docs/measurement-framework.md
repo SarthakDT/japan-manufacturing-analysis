@@ -1,12 +1,7 @@
-# 02 — Measurement Framework
-### Japanese Manufacturing Productivity — Stage 1.1 close-out
+# Measurement framework
 
-> **Status.** Sections 1 and 2 (research question and dependent variable) still stand
-> and are the foundation of the project. Section 3 has been updated to list only
-> variables actually built. **Section 4's hypotheses were retired in Session 07** and
-> the section now records why. The project was originally titled "Japan Manufacturing
-> Competitiveness Atlas"; that name was dropped in Session 02 because it described a
-> format rather than a finding.
+Sections 1 and 2 are the research question and dependent variable. Section 3 lists the
+variables that were built. Section 4 covers the hypotheses I dropped and why.
 
 ---
 

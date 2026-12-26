@@ -4,11 +4,11 @@ numpy>=1.26
 scipy>=1.11
 matplotlib>=3.8
 
-# SQL layer and data mining (Session 08)
+# SQL layer and data mining
 duckdb>=1.0
 scikit-learn>=1.4
 
-# Dashboard: the Streamlit app and its headless tests (Session 09)
+# Dashboard: the Streamlit app and its headless tests
 streamlit>=1.40
 plotly>=5.20
 

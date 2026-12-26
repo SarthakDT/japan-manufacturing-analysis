@@ -21,8 +21,7 @@ cells cannot move the effects they are measured against. That robustness is the
 entire reason for choosing it here.
 
 RELATION TO THE REST OF THE PROJECT
-docs/concepts.md section 3.10 records that a two-way decomposition was never
-attempted; this closes that gap. The residuals should also agree with the
+The residuals should agree with the
 interaction term from the shift-share decomposition, which is computed by an
 entirely different route — a genuine cross-check rather than a restatement.
 

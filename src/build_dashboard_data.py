@@ -15,7 +15,7 @@ The DuckDB store serves ad-hoc SQL over one fact grain, where dimensions would
 be ceremony. Interactive dashboards need a different model: filters must
 propagate through shared dimensions to the relevant fact tables, rather than
 being trapped inside a single fact table. Same principle - build the structure
-the consuming tool needs - different tool, different answer. See docs/concepts.md section 8.
+the consuming tool needs - different tool, different answer.
 
 TABLES (dashboard/data/, UTF-8 with BOM for Japanese labels across spreadsheet and dashboard tools)
     dim_prefecture             47 rows   code, names, region, map location
@@ -74,8 +74,7 @@ REGIONS = [
 ]
 
 # Quadrant labels. Diagnostic wording on purpose: each says where the gap sits,
-# not what to do about it. See docs/concepts.md section 8 (diagnostic vs
-# prescriptive).
+# not what to do about it.
 DIAGNOSIS = {
     (True, True): "Strong mix, strong performance",
     (False, True): "Weak mix, strong performance",

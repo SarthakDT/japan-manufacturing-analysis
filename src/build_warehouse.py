@@ -11,8 +11,8 @@ consolidated store removes that.
 WHAT IT IS NOT
 Not a data warehouse in the dimensional sense, and not a second implementation
 of the project's metrics. The location quotient and Herfindahl index stay in
-src/metrics.py; re-deriving them in SQL would recreate the duplication that
-Session 08 set out to remove. See docs/concepts.md section 7.
+src/metrics.py; re-deriving them in SQL would mean two
+definitions of the same metric.
 
 ENGINE
 DuckDB, embedded, so there is no server to run and the repo stays clone-and-run.
