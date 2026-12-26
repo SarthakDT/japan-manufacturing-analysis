@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from viz_style import (AXIS, BLUE, GRAY_MARK, GRID, INK, INK_MUTED,  # noqa: E402
                        INK_SECONDARY, ORANGE, SURFACE)
 
-DETAIL_YEARS = [2016, 2017, 2018, 2019]
+DETAIL_YEARS = [2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]
 UNIT = "million yen per worker"
 
 # Codes are identifiers, not numbers: "09" must stay "09" or every join breaks.

@@ -1,7 +1,7 @@
 # Reference-year mapping — 工業統計調査 (Census of Manufacture)
 
-**Status: verified-from-source, 2026-09-14.** This file corrects an error in the
-project handoff brief. Read it before labelling any downloaded table.
+**Status: verified-from-source, 2026-09-14.** Read this before labelling any
+downloaded table.
 
 ---
 
@@ -90,25 +90,21 @@ outright, which removes the ambiguity entirely.
 | 2018 | 2019 CoM | **２０１９年確報** |
 | 2019 | 2020 CoM — final run | **２０２０年確報** |
 | 2020 | 2021 Economic Census | — |
-| 2021–2023 | 経済構造実態調査 (ESS) | separate pipeline |
+| 2021–2024 | 経済構造実態調査 (ESS), survey year minus one | `src/ess.py` |
 
 The e-Stat 確報 list for `toukei=00550010` contains no 平成23年, 平成27年 or
 平成28年 entry, confirming the 2011, 2015 and 2016 survey gaps.
 
 ---
 
-## 4. Consequence for the brief's Step 2
+## 4. What this means for file names
 
-The brief instructs: download statsDataId `0003432909` / `0003432907` and emit
-`manufacturing_2019.csv`. That is wrong by one year. Those IDs are the
-`２０１９年確報` and carry **reference year 2018**.
+The `２０１９年確報` tables (`0003432909` / `0003432907`) carry **reference year 2018**.
 
 - For reference year **2018** → statsDataIds `0003432907` (3-01) and
   `0003432909` (3-03). Both verified.
-- For reference year **2019** → the `２０２０年確報` tables
-  (tclass `000001156946`, 29 datasets, released 2022-03-09). **Their
-  statsDataIds are not yet known** and must come from
-  `python src/fetch_estat.py discover`.
+- For reference year **2019** → the `２０２０年確報` tables, `0003448119` (3-01) and
+  `0003448121` (3-03).
 
 This project therefore names raw directories and processed files by
 **reference year**, and every download writes a `manifest.json` recording both
@@ -116,7 +112,7 @@ the reference year and the e-Stat survey-year label.
 
 ---
 
-## 5. A second consequence the brief does not mention
+## 5. Workers and value added refer to different dates
 
 Because counts and financial items refer to different dates after 2017, the
 dependent variable

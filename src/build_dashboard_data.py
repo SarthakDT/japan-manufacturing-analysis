@@ -56,7 +56,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = PROJECT_ROOT / "dashboard" / "data"
 EXPECTED_PATH = PROJECT_ROOT / "dashboard" / "expected_values.md"
 
-DETAIL_YEARS = [2016, 2017, 2018, 2019]   # years with industry detail (Census of Manufacture)
+OLD_YEARS = [2016, 2017, 2018, 2019]   # Census of Manufacture
+NEW_YEARS = [2021, 2022, 2023, 2024]   # Economic Structure Survey, not comparable with the above
+DETAIL_YEARS = OLD_YEARS + NEW_YEARS   # years with industry detail
 TOLERANCE = 1e-9
 
 # The eight standard regions (地方区分), by JIS prefecture code. Mie (24) is
@@ -85,8 +87,9 @@ DIAGNOSIS = {
 WATERFALL_STEPS = [
     (1, "National benchmark"),
     (2, "Industry mix"),
-    (3, "Within-industry performance"),
-    (4, "Suppression adjustment"),
+    (3, "Performance"),
+    (4, "Specialisation"),
+    (5, "Suppression adjustment"),
 ]
 
 
@@ -96,6 +99,34 @@ def region_of(code: str) -> str:
         if n in rng:
             return name
     raise ValueError(f"no region for prefecture code {code}")
+
+
+def new_survey_panel() -> pd.DataFrame:
+    """Prefecture totals for 2021 onward, in the panel's layout."""
+    t = pd.read_csv(PROJECT_ROOT / "processed_data" / "ess_prefecture_totals.csv",
+                    dtype={"edition": str, "prefecture_code": str})
+    t = t[(t.edition == t.year.astype(str)) & (t.prefecture_code != "00")]
+    frames = []
+    for year, g in t.groupby("year"):
+        cells = load_cells(year)
+        cells = cells.assign(share=employment_share(cells).values,
+                             lq=location_quotient(cells).values)
+        by = cells.groupby("prefecture_code")
+        top = cells.loc[by.employment.idxmax()].set_index("prefecture_code")
+        g = g.set_index("prefecture_code")
+        frames.append(pd.DataFrame({
+            "year": year, "prefecture_code": g.index,
+            "prefecture_name": by.prefecture_name.first().reindex(g.index).values,
+            "instrument": "ESS", "value_added_total": g.value_added.values,
+            "employment_total": g.employment.values,
+            "establishments_total": g.establishments.values,
+            "va_per_worker": (g.value_added / g.employment).values,
+            "hhi_employment": by.share.agg(lambda s: (s ** 2).sum()).reindex(g.index).values,
+            "top_industry_code": top.industry_code.reindex(g.index).values,
+            "lq_top": top.lq.reindex(g.index).values,
+            "va_coverage_pct": (100 * by.value_added.sum().reindex(g.index)
+                                / g.value_added).values}))
+    return pd.concat(frames, ignore_index=True)
 
 
 # --- dimensions ---------------------------------------------------------------
@@ -115,7 +146,7 @@ def build_dim_prefecture(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_dim_industry() -> pd.DataFrame:
-    cells = load_cells(DETAIL_YEARS[-1])
+    cells = load_cells(OLD_YEARS[-1])
     d = (cells.drop_duplicates("industry_code")[["industry_code", "industry_name"]]
          .rename(columns={"industry_name": "name_ja"})
          .sort_values("industry_code").reset_index(drop=True))
@@ -132,7 +163,9 @@ def build_dim_year(panel: pd.DataFrame) -> pd.DataFrame:
     d["source_edition"] = np.where(
         d.instrument == "CoM",
         d.reference_year.map(lambda y: f"Census of Manufacture, {y + 1} edition"),
-        "2021 Economic Census for Business Activity")
+        np.where(d.instrument == "ESS",
+                 d.reference_year.map(lambda y: f"Economic Structure Survey, {y + 1} edition"),
+                 "2021 Economic Census for Business Activity"))
     return d
 
 
@@ -160,7 +193,8 @@ def build_fact_prefecture_year(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.Da
     ss = pd.concat([decompose(load_usable_cells(y), y) for y in DETAIL_YEARS],
                    ignore_index=True).rename(columns={"year": "reference_year"})
     ss_cols = ss[["reference_year", "prefecture_code", "benchmark", "mix_effect",
-                  "within_effect", "va_per_worker"]].rename(
+                  "within_effect", "performance_effect", "specialisation_effect",
+                  "va_per_worker"]].rename(
         columns={"benchmark": "shift_share_benchmark",
                  "va_per_worker": "va_per_worker_visible_cells"})
 
@@ -170,7 +204,7 @@ def build_fact_prefecture_year(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.Da
     out["diagnosis"] = None
     out.loc[has, "diagnosis"] = [DIAGNOSIS[(m > 0, w > 0)]
                                  for m, w in zip(out.loc[has, "mix_effect"],
-                                                 out.loc[has, "within_effect"])]
+                                                 out.loc[has, "performance_effect"])]
     out = out.sort_values(["reference_year", "prefecture_code"]).reset_index(drop=True)
     return out, ss
 
@@ -203,6 +237,22 @@ def build_fact_prefecture_industry() -> pd.DataFrame:
             .reset_index(drop=True))
 
 
+def new_capital_intensity(year: int) -> pd.DataFrame:
+    """Same as v_industry_capital_intensity in sql/, for the new survey."""
+    va, cap = load_cells(year, "3-03"), load_cells(year, "3-04")
+    key = ["prefecture_code", "industry_code"]
+    d = va[key + ["employment", "value_added"]].merge(
+        cap[key + ["capital_stock_year_end"]], on=key).dropna()
+    g = d.groupby("industry_code").agg(
+        cells_matched=("employment", "size"), employment_30plus=("employment", "sum"),
+        value_added_30plus=("value_added", "sum"),
+        capital_stock_30plus=("capital_stock_year_end", "sum")).reset_index()
+    g["capital_per_worker_30plus"] = g.capital_stock_30plus / g.employment_30plus
+    g["va_per_worker_30plus"] = g.value_added_30plus / g.employment_30plus
+    g.insert(0, "reference_year", year)
+    return g
+
+
 def build_fact_industry_year() -> pd.DataFrame:
     # National VA/worker per industry on the 4+ basis, from the same usable
     # cells the shift-share uses, so the benchmark and this table agree.
@@ -225,6 +275,7 @@ def build_fact_industry_year() -> pd.DataFrame:
     finally:
         con.close()
     cap["reference_year"] = cap.reference_year.astype(int)
+    cap = pd.concat([cap, pd.concat([new_capital_intensity(y) for y in NEW_YEARS])])
     # The sums travel with the ratios so dashboard tools can aggregate as a ratio of
     # sums; a ratio column alone can only be averaged, which is wrong.
     out = nat.merge(cap[["reference_year", "industry_code", "cells_matched",
@@ -237,7 +288,8 @@ def build_fact_industry_year() -> pd.DataFrame:
 def build_fact_waterfall(fpy: pd.DataFrame) -> pd.DataFrame:
     d = fpy[fpy.mix_effect.notna()]
     parts = {1: d.shift_share_benchmark, 2: d.mix_effect,
-             3: d.within_effect, 4: d.suppression_adjustment}
+             3: d.performance_effect, 4: d.specialisation_effect,
+             5: d.suppression_adjustment}
     frames = [pd.DataFrame({"reference_year": d.reference_year,
                             "prefecture_code": d.prefecture_code,
                             "step_order": order, "step": name,
@@ -320,7 +372,7 @@ def run_checks(t: dict[str, pd.DataFrame], panel: pd.DataFrame) -> int:
     # a zero would read as "exactly at benchmark" on the diagnosis chart.
     y20 = fpy[fpy.reference_year == 2020]
     report("2020 rows exist and carry null mix, within and diagnosis",
-           len(y20) == 47 and y20[["mix_effect", "within_effect"]].isna().all().all()
+           len(y20) == 47 and y20[["mix_effect", "within_effect", "performance_effect"]].isna().all().all()
            and y20.diagnosis.isna().all())
     report("no 2020 rows in the industry-grain facts",
            not (t["fact_prefecture_industry"].reference_year == 2020).any()
@@ -364,7 +416,8 @@ def write_expected_values(t: dict[str, pd.DataFrame]) -> str:
         r = y.loc[name]
         return (f"| {name} | {r.va_per_worker:.2f} | {int(r.rank_va_per_worker)} | "
                 f"{r.share_of_national_va:.2%} | {r.shift_share_benchmark:.2f} | "
-                f"{signed(r.mix_effect)} | {signed(r.within_effect)} | "
+                f"{signed(r.mix_effect)} | {signed(r.performance_effect)} | "
+                f"{signed(r.specialisation_effect)} | "
                 f"{signed(r.suppression_adjustment)} | {r.diagnosis} |")
 
     counts = y.diagnosis.value_counts()
@@ -390,7 +443,8 @@ def write_expected_values(t: dict[str, pd.DataFrame]) -> str:
         "and filter context rather than editing the source values.",
         "",
         "Units: value added in million yen per worker, nominal. Reference year 2019",
-        "unless stated.",
+        "unless stated. 2021 onward comes from a different survey that also covers plants",
+        "with 1-3 workers, so do not read 2020 to 2021 as a change.",
         "",
         "## National value added per worker (ratio of sums over all 47 prefectures)",
         "",
@@ -406,12 +460,12 @@ def write_expected_values(t: dict[str, pd.DataFrame]) -> str:
         "## Prefecture benchmark page, 2019",
         "",
         "| Prefecture | VA per worker | Rank of 47 | Share of national VA | Benchmark "
-        "| Industry mix | Within-industry | Suppression adj. | Diagnosis |",
-        "|---|---|---|---|---|---|---|---|---|",
-        *[row(n) for n in ["Aichi", "Yamaguchi", "Tokyo", "Osaka", "Kochi", "Okinawa"]],
+        "| Industry mix | Performance | Specialisation | Suppression adj. | Diagnosis |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+        *[row(n) for n in ["Aichi", "Yamaguchi", "Tokushima", "Tokyo", "Osaka", "Kochi", "Okinawa"]],
         "",
-        "Benchmark + industry mix + within-industry + suppression adjustment equals VA",
-        "per worker exactly; the waterfall's total bar must match the KPI card.",
+        "Benchmark + industry mix + performance + specialisation + suppression adjustment",
+        "equals VA per worker exactly; the waterfall's total bar must match the KPI card.",
         "",
         "## Diagnosis page, 2019",
         "",
@@ -433,9 +487,9 @@ def write_expected_values(t: dict[str, pd.DataFrame]) -> str:
         "",
         "## Filters that must return blank",
         "",
-        "- Industry mix, within-industry and diagnosis with **2020** selected: the 2021",
+        "- Industry mix, performance, specialisation and diagnosis with **2020** selected: the 2021",
         "  Economic Census has no prefecture x industry detail.",
-        "- Industry mix and within-industry with **several prefectures** selected: they",
+        "- The decomposition terms with **several prefectures** selected: they",
         "  are non-additive, so summing them across prefectures is meaningless.",
         "",
     ]
@@ -443,7 +497,7 @@ def write_expected_values(t: dict[str, pd.DataFrame]) -> str:
 
 
 def build_all() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
-    panel = load_panel()
+    panel = pd.concat([load_panel(), new_survey_panel()], ignore_index=True)
     fpy, _ = build_fact_prefecture_year(panel)
     tables = {
         "dim_prefecture": build_dim_prefecture(panel),

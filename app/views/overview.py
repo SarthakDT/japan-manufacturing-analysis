@@ -47,7 +47,4 @@ fig.update_xaxes(title=UNIT)
 fig.update_yaxes(tickfont_size=10)
 show(style(fig, height=900), key="overview_rank")
 
-st.caption("The leaders are mostly mid-sized prefectures running capital-intensive process "
-           "industries, not the largest manufacturing regions. Aichi, with 12.8% of national "
-           "value added in 2019, ranks 7th. Use **Prefecture benchmark** to see why a "
-           "prefecture sits where it does.")
+st.caption("Use **Prefecture benchmark** to see why a prefecture sits where it does.")

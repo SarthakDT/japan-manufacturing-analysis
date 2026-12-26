@@ -29,7 +29,7 @@ c4.metric("Diagnosis", r.diagnosis if isinstance(r.diagnosis, str) else "n/a", b
 if year not in DETAIL_YEARS:
     st.info(f"{year} comes from the 2021 Economic Census, which publishes prefecture totals "
             "but no prefecture x industry detail. The decomposition needs that detail, so "
-            f"only the headline figures above exist for {year}. Pick 2016-2019 in the sidebar.")
+            f"only the headline figures above exist for {year}. Pick another year in the sidebar.")
     st.stop()
 
 # --- the waterfall -------------------------------------------------------------
@@ -43,7 +43,7 @@ with c1:
     fig = go.Figure(go.Waterfall(
         x=steps.step.tolist() + ["Published VA per worker"],
         y=steps.amount.tolist() + [0],
-        measure=["absolute", "relative", "relative", "relative", "total"],
+        measure=["absolute"] + ["relative"] * 4 + ["total"],
         text=[f"{steps.amount.iloc[0]:.2f}"] + [signed(v) for v in steps.amount.iloc[1:]]
              + [f"{r.va_per_worker:.2f}"],
         textposition="outside",
@@ -58,9 +58,12 @@ with c2:
     st.metric("Industry mix", signed(r.mix_effect),
               help="What the prefecture would gain or lose if each of its industries "
                    "performed at the national rate: the effect of which industries it hosts.")
-    st.metric("Within-industry performance", signed(r.within_effect),
+    st.metric("Performance", signed(r.performance_effect),
               help="How far its industries beat or trail the national rate for the same "
-                   "industry, weighted by its own employment.")
+                   "industry, each given its national weight.")
+    st.metric("Specialisation", signed(r.specialisation_effect),
+              help="Positive when the prefecture is concentrated in the industries it is "
+                   "best at.")
     st.metric("Suppression adjustment", signed(r.suppression_adjustment),
               help="Some prefecture x industry cells are withheld for confidentiality. The "
                    "decomposition can only use published cells; this step closes the gap "

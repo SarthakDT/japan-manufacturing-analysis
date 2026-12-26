@@ -7,9 +7,8 @@ must run, and this script runs it. It is the same command a person runs locally
 and GitHub Actions runs on every push (.github/workflows/checks.yml).
 
 WHAT IT DOES NOT DO
-It does not refresh data. The Census of Manufacture was abolished and the panel
-ends at reference year 2020, so there is nothing to refresh. What can recur
-honestly is verification: that the code, the committed data and the committed
+It does not download anything. src/ess.py --download does that when a new survey
+year comes out. This checks that the code, the committed data and the committed
 dashboard extract still agree with one another.
 
 Steps are run as subprocesses so each one's own exit code is what counts, and a
@@ -48,7 +47,9 @@ def steps(tmp: Path) -> list[tuple[str, list[str] | None]]:
         ("self-test: shift-share identity", ["src/shift_share.py", "--self-test"]),
         ("self-test: median polish", ["src/anomaly_detect.py", "--self-test"]),
         ("self-test: clustering pipeline", ["src/cluster_typology.py", "--self-test"]),
-        ("shift-share identity on the real data, 2016-2019", ["src/shift_share.py"]),
+        ("shift-share identity on the real data, all years", ["src/shift_share.py"]),
+        ("new survey and census files add up to the published totals", ["src/ess.py", "--check"]),
+        ("automation and ageing: analysis runs", ["src/automation_ageing.py"]),
         ("warehouse: rebuild from the committed CSVs and run load checks",
          ["src/build_warehouse.py", "--rebuild", "--check"]),
         ("warehouse: the two SQL questions execute", ["src/build_warehouse.py", "--questions"]),

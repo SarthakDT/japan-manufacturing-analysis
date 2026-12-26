@@ -9,6 +9,17 @@ pi = value added per worker:
     within = SUM  s_pi * (pi_pi - pi_Ni)    performance inside each industry
     gap    = P_p - P_benchmark  ==  mix + within      exactly
 
+The within term then splits in two:
+
+    performance    = SUM s_Ni * (pi_pi - pi_Ni)            its industries at national weights
+    specialisation = SUM (s_pi - s_Ni) * (pi_pi - pi_Ni)   extra from concentrating in
+                                                           the industries it does best
+    within = performance + specialisation
+
+This matters because the overlap is large for specialised prefectures. Tokushima's
+within effect in 2019 is +4.42, but its industries are slightly below national
+rates (-0.79). The lead is all specialisation (+5.21).
+
 Reading the two terms:
     mix > 0     the prefecture is weighted toward industries that pay well nationally
     within > 0  the prefecture beats the national rate inside the industries it has
@@ -100,6 +111,8 @@ def decompose(cells: pd.DataFrame, year: int | None = None) -> pd.DataFrame:
         benchmark = float((s_nat * pi_nat_r).sum())
         mix = float(((s_p - s_nat) * pi_nat_r).sum())
         within = float((s_p * (pi_p - pi_nat_r)).sum())
+        performance = float((s_nat * (pi_p - pi_nat_r)).sum())
+        specialisation = float(((s_p - s_nat) * (pi_p - pi_nat_r)).sum())
 
         rows.append({
             "year": year,
@@ -110,6 +123,8 @@ def decompose(cells: pd.DataFrame, year: int | None = None) -> pd.DataFrame:
             "gap": productivity - benchmark,
             "mix_effect": mix,
             "within_effect": within,
+            "performance_effect": performance,
+            "specialisation_effect": specialisation,
             "industries_used": int(len(idx)),
             "residual": (productivity - benchmark) - (mix + within),
         })
@@ -214,6 +229,13 @@ def _self_test() -> int:
                    abs(res.loc["MixOnly"].mix_effect + 1.875) < 1e-9,
                    f"mix={res.loc['MixOnly'].mix_effect:.6f}"))
 
+    checks.append(("performance and specialisation add up to the within effect",
+                   (res.performance_effect + res.specialisation_effect
+                    - res.within_effect).abs().max() < 1e-9, ""))
+    # +20% in both industries at national weights: 0.2 * 14.375
+    checks.append(("WithinHigh: performance is exactly +2.875",
+                   abs(res.loc["WithinHigh"].performance_effect - 2.875) < 1e-9,
+                   f"performance={res.loc['WithinHigh'].performance_effect:.6f}"))
     checks.append(("WithinHigh: within effect is exactly +3",
                    abs(res.loc["WithinHigh"].within_effect - 3.0) < 1e-9,
                    f"within={res.loc['WithinHigh'].within_effect:.6f}"))
@@ -271,7 +293,8 @@ def main(argv: list[str] | None = None) -> int:
     ensure_utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--self-test", action="store_true")
-    ap.add_argument("--years", nargs="+", type=int, default=[2016, 2017, 2018, 2019])
+    ap.add_argument("--years", nargs="+", type=int, default=[2016, 2017, 2018, 2019,
+                                                               2021, 2022, 2023, 2024])
     args = ap.parse_args(argv)
 
     if args.self_test:

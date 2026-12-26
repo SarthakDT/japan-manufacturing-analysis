@@ -87,9 +87,9 @@ Use the stored `rank_va_per_worker` for a reproducible rank of 1 through 47. Sor
 
 ### Industry mix / within-industry diagnosis
 
-Use the precomputed `mix_effect`, `within_effect`, and `suppression_adjustment` fields from `fact_prefecture_year`; do not derive them from ratios in Tableau. Add a warning/blank state when `has_industry_detail` is false (2020) and when more than one prefecture is selected: the terms are not additive across prefectures.
+Use the precomputed `mix_effect`, `performance_effect`, `specialisation_effect` and `suppression_adjustment` fields from `fact_prefecture_year`; do not derive them from ratios in Tableau. Add a warning/blank state when `has_industry_detail` is false (2020) and when more than one prefecture is selected: the terms are not additive across prefectures.
 
-The `diagnosis` field labels the sign quadrants of mix and within-industry performance. It is a diagnostic, not a causal claim or a policy recommendation.
+The `diagnosis` field labels the sign quadrants of mix and performance. It is a diagnostic, not a causal claim or a policy recommendation.
 
 ### Industry location quotient
 
@@ -108,7 +108,7 @@ Create four dashboards in this order. Use consistent typography, restrained colo
 - KPI: national value added per worker (million yen, nominal).
 - KPI: total manufacturing value added (trillion yen) and employment (millions).
 - Horizontal bar ranking of all 47 prefectures, colored by region; include a reference line for the national benchmark.
-- Line chart of national value added per worker over 2016–2020.
+- Line chart of national value added per worker over 2016–2020, with 2021–2024 as a separate line (different survey).
 - A detail table with prefecture, rank, value added per worker, gap to national and share of national value added.
 - Filters: reference year and region. Prefer an explicit year filter over a range when showing decompositions.
 
@@ -123,11 +123,11 @@ For 2020, hide decomposition and cell-level industry views and display: “Refer
 
 ### C. Mix vs within-industry diagnosis
 
-- Scatter: `mix_effect` (x) versus `within_effect` (y); one mark per prefecture for a single reference year.
+- Scatter: `mix_effect` (x) versus `performance_effect` (y); one mark per prefecture for a single reference year.
 - Add zero reference lines on both axes and label quadrant meanings.
 - Color by the stored `diagnosis`.
 - Add prefecture and region filters. Be careful that the effects are prefecture-level; do not present their sum over several prefectures as a meaningful aggregate.
-- Tooltip: prefecture, region, value added per worker, rank, mix effect, within-industry effect, suppression adjustment and diagnosis.
+- Tooltip: prefecture, region, value added per worker, rank, mix effect, performance effect, specialisation effect, suppression adjustment and diagnosis.
 
 ### D. Industry economics
 
@@ -148,7 +148,7 @@ Use `dashboard/expected_values.md` as the reference.
 - [ ] National VA per worker: 2016 = 12.86; 2017 = 13.43; 2018 = 13.41; 2019 = 12.99; 2020 = 12.97.
 - [ ] In 2019, Aichi: 15.10 million yen per worker, rank 7, 12.78% share of national value added.
 - [ ] In 2019, Yamaguchi: 20.33, rank 1.
-- [ ] In 2019, diagnosis counts: 13 strong mix/strong performance; 5 weak mix/strong performance; 3 strong mix/weak performance; 26 weak mix/weak performance.
+- [ ] In 2019, diagnosis counts: 9 strong mix/strong performance; 5 weak mix/strong performance; 7 strong mix/weak performance; 26 weak mix/weak performance.
 - [ ] Highest 2019 national industry productivity is petroleum & coal = 34.81; lowest is leather = 5.90.
 - [ ] With year 2020 selected, mix/within effects and industry-level views are blank/unavailable, not zero.
 - [ ] With multiple prefectures selected, don't aggregate the non-additive decomposition terms into a combined score.
@@ -162,5 +162,5 @@ If a value differs, first inspect the table grain, relationship model, filter co
 - **Tableau Public:** only use it if you are comfortable making the workbook and underlying published data public. Never publish secrets or private data.
 - **Tableau Cloud/Server:** use your organization's authentication and permissions if you need controlled access.
 - Keep a `dashboard/tableau/` folder for workbook documentation, screenshots and a short build log. Tableau workbook files are best saved from Tableau Desktop; use the guide as a reproducible build recipe rather than pretending a workbook has been generated programmatically.
-- In the portfolio README, describe this as an interactive Tableau layer over a validated Python/SQL analytics pipeline. State the data's reference-year limit (2016–2020), nominal units and correlational nature.
+- In the portfolio README, describe this as an interactive Tableau layer over a validated Python/SQL analytics pipeline. State the data's reference years (2016–2020 and 2021–2024, two surveys), nominal units and correlational nature.
 

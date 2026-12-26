@@ -8,7 +8,8 @@ checklist for Tableau; the Streamlit app is checked automatically by
 and filter context rather than editing the source values.
 
 Units: value added in million yen per worker, nominal. Reference year 2019
-unless stated.
+unless stated. 2021 onward comes from a different survey that also covers plants
+with 1-3 workers, so do not read 2020 to 2021 as a change.
 
 ## National value added per worker (ratio of sums over all 47 prefectures)
 
@@ -19,30 +20,35 @@ unless stated.
 | 2018 | 13.41 |
 | 2019 | 12.99 |
 | 2020 | 12.97 |
+| 2021 | 13.82 |
+| 2022 | 13.97 |
+| 2023 | 14.60 |
+| 2024 | 15.40 |
 
 With **no prefecture selected**, the Overview KPI card for 2019 must read **12.99**. If it reads a different number, the measure is averaging the `va_per_worker` column instead of dividing summed value added by summed employment.
 
 ## Prefecture benchmark page, 2019
 
-| Prefecture | VA per worker | Rank of 47 | Share of national VA | Benchmark | Industry mix | Within-industry | Suppression adj. | Diagnosis |
-|---|---|---|---|---|---|---|---|---|
-| Aichi | 15.10 | 7 | 12.78% | 12.99 | +0.42 | +1.69 | +0.00 | Strong mix, strong performance |
-| Yamaguchi | 20.33 | 1 | 1.94% | 12.98 | +2.51 | +4.97 | -0.13 | Strong mix, strong performance |
-| Tokyo | 11.45 | 27 | 2.81% | 12.99 | -0.83 | -0.71 | +0.00 | Weak mix, weak performance |
-| Osaka | 12.10 | 22 | 5.36% | 12.99 | -0.14 | -0.75 | +0.00 | Weak mix, weak performance |
-| Kochi | 8.11 | 44 | 0.21% | 12.97 | -1.39 | -3.31 | -0.15 | Weak mix, weak performance |
-| Okinawa | 6.93 | 47 | 0.18% | 12.97 | -1.04 | -5.02 | +0.02 | Weak mix, weak performance |
+| Prefecture | VA per worker | Rank of 47 | Share of national VA | Benchmark | Industry mix | Performance | Specialisation | Suppression adj. | Diagnosis |
+|---|---|---|---|---|---|---|---|---|---|
+| Aichi | 15.10 | 7 | 12.78% | 12.99 | +0.42 | +1.04 | +0.65 | +0.00 | Strong mix, strong performance |
+| Yamaguchi | 20.33 | 1 | 1.94% | 12.98 | +2.51 | +1.26 | +3.71 | -0.13 | Strong mix, strong performance |
+| Tokushima | 18.41 | 2 | 0.87% | 12.83 | +1.19 | -0.79 | +5.21 | -0.02 | Strong mix, weak performance |
+| Tokyo | 11.45 | 27 | 2.81% | 12.99 | -0.83 | -0.96 | +0.25 | +0.00 | Weak mix, weak performance |
+| Osaka | 12.10 | 22 | 5.36% | 12.99 | -0.14 | -0.22 | -0.53 | +0.00 | Weak mix, weak performance |
+| Kochi | 8.11 | 44 | 0.21% | 12.97 | -1.39 | -4.40 | +1.09 | -0.15 | Weak mix, weak performance |
+| Okinawa | 6.93 | 47 | 0.18% | 12.97 | -1.04 | -5.67 | +0.65 | +0.02 | Weak mix, weak performance |
 
-Benchmark + industry mix + within-industry + suppression adjustment equals VA
-per worker exactly; the waterfall's total bar must match the KPI card.
+Benchmark + industry mix + performance + specialisation + suppression adjustment
+equals VA per worker exactly; the waterfall's total bar must match the KPI card.
 
 ## Diagnosis page, 2019
 
 | Diagnosis | Prefectures |
 |---|---|
-| Strong mix, strong performance | 13 |
+| Strong mix, strong performance | 9 |
 | Weak mix, strong performance | 5 |
-| Strong mix, weak performance | 3 |
+| Strong mix, weak performance | 7 |
 | Weak mix, weak performance | 26 |
 
 ## Industry context page, 2019
@@ -57,7 +63,7 @@ This is lower than the +0.72 in the README, which pools 2016-2019 in
 
 ## Filters that must return blank
 
-- Industry mix, within-industry and diagnosis with **2020** selected: the 2021
+- Industry mix, performance, specialisation and diagnosis with **2020** selected: the 2021
   Economic Census has no prefecture x industry detail.
-- Industry mix and within-industry with **several prefectures** selected: they
+- The decomposition terms with **several prefectures** selected: they
   are non-additive, so summing them across prefectures is meaningless.

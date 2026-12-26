@@ -1,21 +1,20 @@
 """
 econ_census.py — reference year 2020 from the 2021 Economic Census.
 
-The Census of Manufacture was abolished after reference year 2019. Its successor,
-the Economic Structure Survey, publishes manufacturing results **nationally only**
-— its tables have no area dimension at all — so 2021 onward cannot be analysed by
-prefecture at any granularity. Reference year 2020 is different: it comes from the
+The Census of Manufacture ended after reference year 2019 and the Economic Structure
+Survey starts at 2021 (see ess.py). Reference year 2020 comes from the
 2021 Economic Census (令和3年経済センサス-活動調査), a complete enumeration that
 does publish by prefecture.
 
-WHY 2020 IS SAFE TO APPEND
---------------------------
+HOW 2020 COMPARES WITH EARLIER YEARS
+------------------------------------
 The Economic Census tables carry the prior year (2019) alongside 2020 as a
 comparison. Those 2019 figures are **exactly identical** to the Census of
 Manufacture's own 2019 figures — max absolute difference of 0 across all 47
-prefectures on both employment and value added. The Economic Census reproduces the
-CoM basis rather than restating it, so 2020 sits on the same measurement basis as
-2016-2019. `verify_gate()` re-runs that check.
+prefectures on both employment and value added. That shows the
+2019 column was carried over unchanged. It does not prove 2020 was collected in exactly
+the same way, so treat the step from 2019 to 2020 with care. `verify_gate()` re-runs
+the check.
 
 WHAT 2020 CANNOT SUPPLY
 -----------------------

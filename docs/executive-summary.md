@@ -34,9 +34,9 @@ where you look first.
 
 | Your prefecture's position | Count | Where to look first |
 |---|---|---|
-| Strong mix, strong performance | 13 | Protect what works |
+| Strong mix, strong performance | 9 | Protect what works |
 | Weak mix, strong performance | 5 | The industry base |
-| Strong mix, weak performance | 3 | Performance inside the industries you have |
+| Strong mix, weak performance | 7 | Performance inside the industries you have |
 | Weak mix, weak performance | 26 | Both, starting with the larger of the two terms |
 
 The dashboard's **Prefecture benchmark** page shows your own figures as a waterfall:
@@ -55,8 +55,11 @@ look.
 - **Per hour.** Hours worked are not published at this level, so a prefecture with
   more part-time work looks less productive per worker than it is per hour.
 - **Real growth.** Values are nominal. Price changes are not removed.
-- **Anything after 2020.** The source survey was abolished. Its successor publishes
-  no prefecture breakdown, so this series cannot be extended.
+- **How firm the groups are.** They depend on how the overlap between mix and
+  performance is counted. Only 15 prefectures come out weak on both under every way of
+  counting it, Osaka and Tokyo among them.
+
+The same method on 2021-2024 data is in the dashboard and the [README](../README.md).
 
 ## Source
 

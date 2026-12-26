@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ENTRY = str(ROOT / "app" / "streamlit_app.py")
 EXPECTED = ROOT / "dashboard" / "expected_values.md"
 PAGES = ["views/overview.py", "views/benchmark.py", "views/diagnosis.py",
-         "views/industry.py", "views/notes.py"]
-YEARS = [2016, 2017, 2018, 2019, 2020]
+         "views/industry.py", "views/ageing.py", "views/notes.py"]
+YEARS = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
 TIMEOUT = 60
 
 
@@ -40,7 +40,8 @@ def expected_values() -> dict:
     counts = dict(re.findall(r"^\| ((?:Strong|Weak) mix, \w+ performance) \| (\d+) \|$",
                              text, re.M))
     return {"national": nat, "va_per_worker": row[0], "rank": row[1], "share": row[2],
-            "mix": row[4], "within": row[5], "suppression": row[6], "diagnosis": row[7],
+            "mix": row[4], "performance": row[5], "specialisation": row[6],
+            "suppression": row[7], "diagnosis": row[8],
             "counts": {k: int(v) for k, v in counts.items()}}
 
 
@@ -84,7 +85,8 @@ def main() -> int:
                         ("Share of national value added", exp["share"]),
                         ("Diagnosis", exp["diagnosis"]),
                         ("Industry mix", exp["mix"]),
-                        ("Within-industry performance", exp["within"]),
+                        ("Performance", exp["performance"]),
+                        ("Specialisation", exp["specialisation"]),
                         ("Suppression adjustment", exp["suppression"])]:
         report(f"Benchmark, Aichi 2019: {label} = {want}", m.get(label) == want,
                f"got {m.get(label)}")

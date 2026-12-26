@@ -20,16 +20,19 @@ with st.sidebar:
     st.selectbox(
         "Reference year", all_years, index=all_years.index(DETAIL_YEARS[-1]),
         key="year",
-        help="2016-2019 from the Census of Manufacture. 2020 from the 2021 Economic "
-             "Census, which has prefecture totals but no industry detail.")
+        help="2016-2019: Census of Manufacture. 2020: Economic Census, prefecture totals only. "
+             "2021 onward: Economic Structure Survey, which also covers plants with 1-3 "
+             "workers, so it is not directly comparable with earlier years.")
     st.caption("Value added per worker, million yen, nominal. "
-               "Source: METI Census of Manufacture and 2021 Economic Census via e-Stat.")
+               "Source: METI Census of Manufacture, Economic Census and Economic Structure "
+               "Survey via e-Stat.")
 
 pages = [
     st.Page("views/overview.py", title="Overview", icon=":material/leaderboard:", default=True),
     st.Page("views/benchmark.py", title="Prefecture benchmark", icon=":material/location_on:"),
     st.Page("views/diagnosis.py", title="Diagnosis", icon=":material/scatter_plot:"),
     st.Page("views/industry.py", title="Industry context", icon=":material/precision_manufacturing:"),
+    st.Page("views/ageing.py", title="Automation and ageing", icon=":material/elderly:"),
     st.Page("views/notes.py", title="Notes", icon=":material/info:"),
 ]
 st.navigation(pages).run()

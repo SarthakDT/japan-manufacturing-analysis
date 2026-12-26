@@ -82,16 +82,18 @@ strings; left unmapped this silently returns zero rows.
 |---|---|
 | 2011 | `gap` — no CoM. Obtainable from the 2012 Economic Census (`0003389789`), not downloaded |
 | 2015 | `gap` — no CoM. Obtainable from the 2016 Economic Census (`0003389393`), not downloaded |
-| **2021 onward** | **`impossible` — see below** |
+| 2021-2024 | downloaded, from a different survey. See below |
 
-**2021 onward is not a scope decision, it is a data limit.** The 経済構造実態調査
-(Economic Structure Survey) publishes manufacturing tables with **no area dimension
-at all** — verified against `0004048573`, `0004048574` and `0004048575`, whose only
-dimensions are measures and a combined time × industry key. Prefecture-level output
-from that survey exists only for broad-division sales and for wholesale and retail.
+**2021 onward.** I first wrote that this data did not exist, because the 経済構造実態調査
+tables I checked had no area dimension. That was wrong. Its manufacturing part
+(製造業事業所調査) has separate regional tables, by prefecture and industry, with value
+added, investment and capital stock. `src/ess.py` loads them.
 
-**Manufacturing value added by prefecture does not exist for 2021 onward.** The panel
-ends at reference year 2020 permanently.
+It is a different survey: it covers all incorporated plants including those with 1-3
+workers, while the old one covered 4 or more. Levels are not comparable between the two.
+2023 was published twice. The first edition matches 2021-2022 and the second was
+recalculated to match 2024, so the dashboard uses the second and the growth regression in
+[automation-and-ageing.md](automation-and-ageing.md) uses the first.
 
 Full index of all 661 Census of Manufacture tables:
 [metadata/estat_table_index.csv](../metadata/estat_table_index.csv), produced by
@@ -100,7 +102,7 @@ Full index of all 661 Census of Manufacture tables:
 ## Notes
 
 1. **The 3-0N numbering does not mean the same thing before and after the 2017
-   redesign.** The brief warned about this and it is confirmed. For the 平成26年
+   redesign.** For the 平成26年
    survey, `3-01` is a **市区町村編** (municipality edition) table with 69 areas,
    10 measures and a `@time` dimension. For the 平成29年 survey onward, `3-01`
    is a **地域別** table with 73 areas and 6 measures. They are not the same

@@ -8,7 +8,7 @@ year = selected_year()
 st.title("Industry context")
 
 if year not in DETAIL_YEARS:
-    st.info(f"No industry detail exists for {year}. Pick 2016-2019 in the sidebar.")
+    st.info(f"No industry detail exists for {year}. Pick another year in the sidebar.")
     st.stop()
 
 f = load("fact_industry_year")
@@ -47,6 +47,4 @@ fig.update_layout(title=f"24 industries, {year}. Spearman rank correlation {rho:
 show(style(fig, height=560), key="industry_capital")
 st.caption("Establishments with 30+ employees only, the coverage of the capital data, and "
            "only cells where capital, employment and value added are all published. Across "
-           "industries, capital and value added per worker rank together (+0.63 to +0.73 "
-           "depending on the year). Across prefectures, capital deepening explained nothing: "
-           "industry is where capital matters.")
+           "industries, capital and value added per worker rank together.")
